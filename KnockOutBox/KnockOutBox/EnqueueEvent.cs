@@ -1,0 +1,28 @@
+﻿namespace KnockOutBox;
+
+public class EnqeueEvent : IEnqeueEvent
+{
+    private readonly KOBContext _context;
+    public EnqeueEvent(KOBContext context)
+    {
+        _context = context;
+    }
+
+    public async Task Enqeue(string message, string eventName, CancellationToken cancellationToken)
+    {
+        _context.Events.Add(new()
+        {
+            Id = Guid.NewGuid(),
+            EventName = eventName,
+            Message = message
+        });
+
+        await _context.SaveChangesAsync(cancellationToken);
+    }
+}
+
+
+public interface IEnqeueEvent
+{
+    Task Enqeue(string message, string eventName, CancellationToken cancellationToken);
+}
