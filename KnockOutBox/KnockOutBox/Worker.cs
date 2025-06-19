@@ -13,6 +13,7 @@ namespace KnockOutBox;
 public class Worker : BackgroundService
 {
     private readonly IServiceProvider _serviceProvider;
+    //TODO: Add rabbitMQ dependency commit 2
 
     public Worker(IServiceProvider serviceProvider)
     {

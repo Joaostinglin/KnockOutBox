@@ -11,7 +11,6 @@ public static class KnockOutBoxExtension
         this IServiceCollection services,
         string connectionString) //Connection string sent on cliets who install the package
     {
-        //dependency injection commit 1
         services.AddTransient<IEnqeueEvent, EnqeueEvent>();
         
         services.AddHostedService<Worker>();
