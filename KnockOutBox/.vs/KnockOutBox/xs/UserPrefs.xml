@@ -1,33 +1,31 @@
 ﻿<Properties>
-  <MonoDevelop.Ide.Workspace ActiveConfiguration="Debug" />
-  <MultiItemStartupConfigurations />
-  <MonoDevelop.Ide.Workbench>
+  <MonoDevelop.Ide.DebuggingService.PinnedWatches />
+  <MonoDevelop.Ide.Workbench ActiveDocument="KnockOutBox/Program.cs">
     <Files>
-      <File FileName="KnockOutBox/KOBContext.cs" />
+      <File FileName="KnockOutBox/EnqueueEvent.cs" Line="11" Column="6" />
+      <File FileName="KnockOutBox/Controllers/WeatherForecastController.cs" />
+      <File FileName="KnockOutBox/WeatherForecast.cs" />
+      <File FileName="KnockOutBox/KnockOutBoxExtension.cs" />
       <File FileName="KnockOutBox/Entity/Events.cs" />
-      <File FileName="KnockOutBox/appsettings.json" Line="10" Column="134" />
-      <File FileName="../../../../../usr/local/share/dotnet/sdk/7.0.304/Microsoft.Common.CurrentVersion.targets" />
-      <File FileName="KnockOutBox/Program.cs" />
-      <File FileName="KnockOutBox/Entity/Config/EventsConfig.cs" />
-      <File FileName="KnockOutBox/EnqueueEvent.cs" />
-      <File FileName="KnockOutBox/KnockOutBoxExtension.cs" Line="1" Column="1" />
+      <File FileName="KnockOutBox/Program.cs" Line="8" Column="1" />
     </Files>
     <Pads>
       <Pad Id="ProjectPad">
         <State name="__root__">
-          <Node name="KnockOutBox" expanded="True">
-            <Node name="KnockOutBox" expanded="True" selected="True">
-              <Node name="Entity" expanded="True" />
+          <Node name="KnockOutBox">
+            <Node name="KnockOutBox">
+              <Node name="Program.cs" selected="True" />
             </Node>
           </Node>
         </State>
       </Pad>
     </Pads>
   </MonoDevelop.Ide.Workbench>
-  <MonoDevelop.Ide.DebuggingService.PinnedWatches />
   <MonoDevelop.Ide.DebuggingService.Breakpoints>
     <BreakpointStore>
-      <Breakpoint file="/Users/joaoneto/personal-projects/KnockOutBox/KnockOutBox/KnockOutBox/KnockOutBoxExtension.cs" relfile="KnockOutBox/KnockOutBoxExtension.cs" line="15" column="1" />
+      <Breakpoint file="/Users/joaoneto/personal-projects/KnockOutBox/KnockOutBox/KnockOutBox/KnockOutBoxExtension.cs" relfile="KnockOutBox/KnockOutBoxExtension.cs" line="16" column="1" />
     </BreakpointStore>
   </MonoDevelop.Ide.DebuggingService.Breakpoints>
+  <MultiItemStartupConfigurations />
+  <MonoDevelop.Ide.Workspace ActiveConfiguration="Debug" />
 </Properties>

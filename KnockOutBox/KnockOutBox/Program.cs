@@ -1,5 +1,9 @@
 ﻿using KnockOutBox;
+using Microsoft.AspNetCore.Builder;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -16,6 +20,7 @@ builder.Services.AddKnockOutBox(
 //builder.Services.AddDbContext<KOBContext>(options =>
 //    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
+builder.Services.AddHostedService<Worker>();
 
 builder.Services.AddTransient<IEnqeueEvent, EnqeueEvent>();
 var app = builder.Build();
@@ -35,3 +40,7 @@ app.MapControllers();
 
 app.Run();
 
+
+
+//TODO:
+// criar um worker que executa dem 5 em 5segundos para processas as mensagens

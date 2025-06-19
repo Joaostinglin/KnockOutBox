@@ -1,22 +1,51 @@
-<Project Sdk="Microsoft.NET.Sdk">
-  <PropertyGroup>
-    <TargetFramework>net6.0</TargetFramework>
-    <GenerateRuntimeConfigurationFiles>true</GenerateRuntimeConfigurationFiles>
-    <IsPackable>true</IsPackable>
-    <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
-    <PackageId>Seu.Pacote.NuGet</PackageId>
-    <Version>1.0.0</Version>
-    <Authors>Jonestinglin</Authors>
-    <Company>SuaEmpresa</Company>
-    <Description>Descrição do pacote</Description>
-    <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
-    <IsPackable>true</IsPackable>
-    <EnableDefaultItems>false</EnableDefaultItems>
 
-        <IncludeContentInPack>true</IncludeContentInPack>
+<!-- funcionar local -->
+<!-- <Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+
+ <TargetFramework>net6.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup> -->
+
+<!-- fim funcionar local -->
+  
+
+
+
+
+<!-- gerar package -->
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup> 
+      <TargetFramework>net6.0</TargetFramework>
+      <OutputType>Exe</OutputType>
+      <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+
+  <GenerateRuntimeConfigurationFiles>false</GenerateRuntimeConfigurationFiles>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <IncludeBuildOutput>true</IncludeBuildOutput>
     <NoDefaultExcludes>true</NoDefaultExcludes>
+
+      <IsPackable>true</IsPackable>
+
+      <PackageId>Know2</PackageId>
+      <Version>1.0.2</Version>
+      <Authors>Jonestinglin</Authors>
+      <Company>SuaEmpresa top</Company>
+      <Description>Descrição do pacote jaozin</Description>
+
+      <IncludeContentInPack>true</IncludeContentInPack>
+      <IncludeBuildOutput>true</IncludeBuildOutput>
+
+      <NoDefaultExcludes>true</NoDefaultExcludes>
+
+      <EnableDefaultItems>true</EnableDefaultItems> 
   </PropertyGroup>
+
+
+<!-- fim gerar package -->
 
   <ItemGroup>
     <PackageReference Include="Swashbuckle.AspNetCore" Version="6.5.0" />
@@ -31,8 +60,10 @@
     <None Remove="Entity\" />
     <None Remove="Entity\Config\" />
   </ItemGroup>
+
   <ItemGroup>
     <Folder Include="Entity\" />
     <Folder Include="Entity\Config\" />
   </ItemGroup>
+
 </Project>

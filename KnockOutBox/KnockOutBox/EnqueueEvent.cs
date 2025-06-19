@@ -1,8 +1,13 @@
-﻿namespace KnockOutBox;
+﻿using System;
+using System.Threading;
+using System.Threading.Tasks;
+
+namespace KnockOutBox;
 
 public class EnqeueEvent : IEnqeueEvent
 {
     private readonly KOBContext _context;
+
     public EnqeueEvent(KOBContext context)
     {
         _context = context;
@@ -12,15 +17,13 @@ public class EnqeueEvent : IEnqeueEvent
     {
         _context.Events.Add(new()
         {
-            Id = Guid.NewGuid(),
-            EventName = eventName,
+            EventName = eventName, 
             Message = message
         });
 
         await _context.SaveChangesAsync(cancellationToken);
     }
 }
-
 
 public interface IEnqeueEvent
 {
