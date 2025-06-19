@@ -41,8 +41,7 @@ public class Worker : BackgroundService
                     // _logger.LogError(ex, "Erro durante o processamento");
                 }
             }
-
-
+            
             await Task.Delay(TimeSpan.FromMinutes(1), stoppingToken);
         }
 
