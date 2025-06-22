@@ -1,6 +1,7 @@
 ﻿using KnockOutBox;
+using KnockOutBox.Configs;
+using KnockOutBox.Extension;
 using Microsoft.AspNetCore.Builder;
-using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
@@ -14,11 +15,17 @@ builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
-builder.Services.AddKnockOutBox(
-    builder.Configuration.GetConnectionString("DefaultConnection"));
+builder.Services.AddKnockOutBox();
+builder.Services.AddKnockOutBoxSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
+builder.Services.AddKnockOutBoxRabbitMQ(new KnockOutBoxRabbitMqOptions
+                                            {
+                                                HostName = "localhost",
+                                                Port = 5672,
+                                                UserName = "admin",
+                                                Password = "admin123",
+                                                VirtualHost = "/",
+                                            });
 
-//builder.Services.AddDbContext<KOBContext>(options =>
-//    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
 builder.Services.AddHostedService<Worker>();
 
@@ -39,7 +46,6 @@ app.UseAuthorization();
 app.MapControllers();
 
 app.Run();
-
 
 
 //TODO:

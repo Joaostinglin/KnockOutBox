@@ -11,7 +11,7 @@
   "profiles": {
     "KnockOutBox": {
       "commandName": "Project",
-      "launchBrowser": false,
+      "launchBrowser": true,
       "launchUrl": "swagger",
       "applicationUrl": "https://localhost:7283;http://localhost:5171",
       "environmentVariables": {

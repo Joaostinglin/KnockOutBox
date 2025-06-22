@@ -1,13 +1,13 @@
 
 <!-- funcionar local -->
-<!-- <Project Sdk="Microsoft.NET.Sdk.Web">
+<Project Sdk="Microsoft.NET.Sdk.Web">
 
   <PropertyGroup>
 
  <TargetFramework>net6.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-  </PropertyGroup> -->
+  </PropertyGroup> 
 
 <!-- fim funcionar local -->
   
@@ -16,38 +16,39 @@
 
 
 <!-- gerar package -->
-<Project Sdk="Microsoft.NET.Sdk">
+<!--<Project Sdk="Microsoft.NET.Sdk">-->
 
-    <PropertyGroup> 
-      <TargetFramework>net6.0</TargetFramework>
-      <OutputType>Exe</OutputType>
-      <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+<!--    <PropertyGroup> -->
+<!--      <TargetFramework>net6.0</TargetFramework>-->
+<!--      <OutputType>Exe</OutputType>-->
+<!--      <GeneratePackageOnBuild>true</GeneratePackageOnBuild>-->
 
-  <GenerateRuntimeConfigurationFiles>false</GenerateRuntimeConfigurationFiles>
-    <GenerateDocumentationFile>true</GenerateDocumentationFile>
-    <IncludeBuildOutput>true</IncludeBuildOutput>
-    <NoDefaultExcludes>true</NoDefaultExcludes>
+<!--  <GenerateRuntimeConfigurationFiles>false</GenerateRuntimeConfigurationFiles>-->
+<!--    <GenerateDocumentationFile>true</GenerateDocumentationFile>-->
+<!--    <IncludeBuildOutput>true</IncludeBuildOutput>-->
+<!--    <NoDefaultExcludes>true</NoDefaultExcludes>-->
 
-      <IsPackable>true</IsPackable>
+<!--      <IsPackable>true</IsPackable>-->
 
-      <PackageId>Know2</PackageId>
-      <Version>1.0.2</Version>
-      <Authors>Jonestinglin</Authors>
-      <Company>SuaEmpresa top</Company>
-      <Description>Descrição do pacote jaozin</Description>
+<!--      <PackageId>Know2</PackageId>-->
+<!--      <Version>1.0.2</Version>-->
+<!--      <Authors>Jonestinglin</Authors>-->
+<!--      <Company>SuaEmpresa top</Company>-->
+<!--      <Description>Descrição do pacote jaozin</Description>-->
 
-      <IncludeContentInPack>true</IncludeContentInPack>
-      <IncludeBuildOutput>true</IncludeBuildOutput>
+<!--      <IncludeContentInPack>true</IncludeContentInPack>-->
+<!--      <IncludeBuildOutput>true</IncludeBuildOutput>-->
 
-      <NoDefaultExcludes>true</NoDefaultExcludes>
+<!--      <NoDefaultExcludes>true</NoDefaultExcludes>-->
 
-      <EnableDefaultItems>true</EnableDefaultItems> 
-  </PropertyGroup>
+<!--      <EnableDefaultItems>true</EnableDefaultItems> -->
+<!--  </PropertyGroup>-->
 
 
 <!-- fim gerar package -->
 
   <ItemGroup>
+    <PackageReference Include="RabbitMQ.Client" Version="6.8.1" />
     <PackageReference Include="Swashbuckle.AspNetCore" Version="6.5.0" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="6.0.36" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="6.0.36">

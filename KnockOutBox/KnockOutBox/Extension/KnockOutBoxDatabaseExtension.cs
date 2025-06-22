@@ -1,19 +1,16 @@
-﻿using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.Extensions.DependencyInjection;
 
-namespace KnockOutBox;
+namespace KnockOutBox.Extension;
 
-public static class KnockOutBoxExtension
+public static class KnockOutBoxDatabaseExtension
 {
-    public static void AddKnockOutBox(
+    public static void AddKnockOutBoxSqlServer(
         this IServiceCollection services,
         string connectionString) //Connection string sent on cliets who install the package
     {
-        //dependency injection commit 1
         services.AddTransient<IEnqeueEvent, EnqeueEvent>();
-        
+
         services.AddHostedService<Worker>();
         services.AddDbContext<KOBContext>(options =>
             options.UseSqlServer(connectionString));
