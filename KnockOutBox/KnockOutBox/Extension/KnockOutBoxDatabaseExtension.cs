@@ -1,5 +1,4 @@
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.DependencyInjection;
 
 namespace KnockOutBox.Extension;
 
@@ -19,5 +18,12 @@ public static class KnockOutBoxDatabaseExtension
         var serviceProvider = services.BuildServiceProvider();
         var dbContext = scope.ServiceProvider.GetRequiredService<KOBContext>();
         dbContext.Database.EnsureCreated();
+    }
+
+    public static void AddKnockOutBoxMySql(
+        this IServiceCollection services,
+        string connectionString)
+    {
+        //TODO: Implement this
     }
 }

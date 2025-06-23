@@ -1,9 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using KnockOutBox.Messaging;
+﻿using KnockOutBox.Messaging.RabbitMQ;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.Extensions.Logging;
 
 namespace KnockOutBox.Controllers;
 
@@ -29,7 +25,7 @@ public class WeatherForecastController : ControllerBase
     [HttpGet(Name = "GetWeatherForecast")]
     public IEnumerable<WeatherForecast> Get()
     {
-        _messagesPublisher.Publish("ainnn");
+        _messagesPublisher.Publish("tropa do oruam", "MyExChangeJaozin");
         return Enumerable.Range(1, 5).Select(index => new WeatherForecast
             {
                 Date = DateTime.Now.AddDays(index),

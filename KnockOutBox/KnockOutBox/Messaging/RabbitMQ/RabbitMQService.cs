@@ -1,10 +1,9 @@
-using System;
 using System.Text;
 using KnockOutBox.Configs;
 using RabbitMQ.Client;
 using RabbitMQ.Client.Events;
 
-namespace KnockOutBox.Messaging;
+namespace KnockOutBox.Messaging.RabbitMQ;
 
 public class RabbitMQService
 {
@@ -35,34 +34,8 @@ public class RabbitMQService
     }
 }
 
-public interface IFanoutExchangePublisher
-{
-    void Publish(string message);
-}
 
-public class FanoutExchangePublisher : IFanoutExchangePublisher
-{
-    private readonly IModel _channel;
-    private const string ExchangeName = "fanout_logs";
-
-    public FanoutExchangePublisher(IModel channel)
-    {
-        _channel = channel;
-        _channel.ExchangeDeclare(ExchangeName, ExchangeType.Fanout);
-    }
-
-    public void Publish(string message)
-    {
-        var body = Encoding.UTF8.GetBytes(message);
-        _channel.BasicPublish(
-            exchange: ExchangeName,
-            routingKey: "", // Ignorado para fanout
-            basicProperties: null,
-            body: body);
-        Console.WriteLine($" [x] Sent '{message}'");
-    }
-}
-
+//Not used so far;
 public class FanoutExchangeConsumer
 {
     private readonly IModel _channel;
