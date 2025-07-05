@@ -1,5 +1,6 @@
 using KnockOutBox.Configs;
 using KnockOutBox.Messaging.RabbitMQ;
+using KnockOutBox.Strategy;
 
 namespace KnockOutBox.Extension;
 
@@ -7,8 +8,19 @@ public static class KnockOutBoxMessagingExtension
 {
     public static void AddKnockOutBoxRabbitMQ(
         this IServiceCollection services,
-        KnockOutBoxRabbitMqOptions options)
+        KnockOutBoxRabbitMqOptions options,
+        int? publishingMessageIntervalInMinutes = null)
     {
+        services.AddTransient<IEnqeueEvent, EnqeueEvent>();
+        services.AddTransient<IRabbitMQWorker, RabbitMQPublisher>();
+
+        services.AddHostedService<Worker>(provider =>
+        {
+            var worker = new Worker(provider, publishingMessageIntervalInMinutes ?? 5);
+            worker.SetStrategy(provider.GetRequiredService<IRabbitMQWorker>());
+            return worker;
+        });
+
         services.AddTransient<IFanoutExchangePublisher>(provider =>
         {
             var rabbitService = provider.GetRequiredService<RabbitMQService>();

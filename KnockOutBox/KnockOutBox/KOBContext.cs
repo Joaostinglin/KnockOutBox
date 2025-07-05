@@ -1,5 +1,4 @@
-﻿using System.Reflection;
-using KnockOutBox.Entity;
+﻿using KnockOutBox.Entity;
 using Microsoft.EntityFrameworkCore;
 
 namespace KnockOutBox;
@@ -7,9 +6,7 @@ namespace KnockOutBox;
 public class KOBContext : DbContext
 {
     public KOBContext(DbContextOptions<KOBContext> options)
-        : base(options)
-    {
-    }
+        : base(options) { }
 
     public DbSet<Events> Events { get; set; }
 

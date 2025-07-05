@@ -17,8 +17,20 @@ public class EnqeueEvent : IEnqeueEvent
     {
         _context.Events.Add(new()
         {
-            EventName = eventName, 
+            EventName = eventName,
             Message = message
+        });
+
+        await _context.SaveChangesAsync(cancellationToken);
+    }
+
+    public async Task Enqeue(string message, string eventName, string topicOrExchange, CancellationToken cancellationToken)
+    {
+        _context.Events.Add(new()
+        {
+            EventName = eventName,
+            Message = message,
+            TopicOrExchange = topicOrExchange
         });
 
         await _context.SaveChangesAsync(cancellationToken);
@@ -28,4 +40,5 @@ public class EnqeueEvent : IEnqeueEvent
 public interface IEnqeueEvent
 {
     Task Enqeue(string message, string eventName, CancellationToken cancellationToken);
+    Task Enqeue(string message, string eventName, string topicOrExchange, CancellationToken cancellationToken);
 }

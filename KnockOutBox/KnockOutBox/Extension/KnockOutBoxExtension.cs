@@ -2,9 +2,9 @@
 
 public static class KnockOutBoxExtension
 {
-    public static void AddKnockOutBox(this IServiceCollection services)
+    public static IServiceCollection AddKnockOutBox(this IServiceCollection services)
     {
         services.AddTransient<IEnqeueEvent, EnqeueEvent>();
-        services.AddHostedService<Worker>();
+        return services;
     }
 }

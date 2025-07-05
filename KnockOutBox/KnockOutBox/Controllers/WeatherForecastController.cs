@@ -1,5 +1,7 @@
-﻿using KnockOutBox.Messaging.RabbitMQ;
+﻿using KnockOutBox.Entity;
+using KnockOutBox.Messaging.RabbitMQ;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Logging;
 
 namespace KnockOutBox.Controllers;
 
@@ -14,15 +16,18 @@ public class WeatherForecastController : ControllerBase
 
     private readonly ILogger<WeatherForecastController> _logger;
     private readonly IFanoutExchangePublisher _messagesPublisher;
-
+private readonly KOBContext _dbContext;
+    
     public WeatherForecastController(ILogger<WeatherForecastController> logger,
-        IFanoutExchangePublisher messagesPublisher)
+        IFanoutExchangePublisher messagesPublisher,
+        KOBContext kobContext)
     {
         _logger = logger;
         _messagesPublisher = messagesPublisher;
+        _dbContext = kobContext;
     }
 
-    [HttpGet(Name = "GetWeatherForecast")]
+    [HttpGet(Name = "publishEvent")]
     public IEnumerable<WeatherForecast> Get()
     {
         _messagesPublisher.Publish("tropa do oruam", "MyExChangeJaozin");
@@ -33,5 +38,20 @@ public class WeatherForecastController : ControllerBase
                 Summary = Summaries[Random.Shared.Next(Summaries.Length)]
             })
             .ToArray();
+    }
+    
+    [HttpPost]
+    public IActionResult Post()
+    {
+        _dbContext.Events.Add(new Events()
+        {
+            Id = Guid.NewGuid(),
+            EventName = "naminho",
+            Message = "ainnn",
+            TopicOrExchange = "tooo"
+        });
+
+        _dbContext.SaveChanges();
+        return Ok();
     }
 }

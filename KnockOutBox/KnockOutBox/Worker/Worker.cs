@@ -1,27 +1,26 @@
-using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Linq;
-using System.Threading;
-using System.Threading.Tasks;
 using KnockOutBox.Entity;
-using KnockOutBox.Messaging.RabbitMQ;
-using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Hosting;
+using KnockOutBox.Strategy;
 
 namespace KnockOutBox;
 
 public class Worker : BackgroundService
 {
     private readonly IServiceProvider _serviceProvider;
-    private readonly IFanoutExchangePublisher _fanoutExchangePublisher;
+    private IStrategy _strategy;
+    private int _publishingMessageIntervalInMinutes;
 
-    public Worker(IServiceProvider serviceProvider, IFanoutExchangePublisher fanoutExchangePublisher)
+    public Worker(
+        IServiceProvider serviceProvider,
+        int publishingMessageIntervalInMinutes)
     {
         _serviceProvider = serviceProvider;
-        _fanoutExchangePublisher = fanoutExchangePublisher;
+        _publishingMessageIntervalInMinutes = publishingMessageIntervalInMinutes;
     }
 
+    public void SetStrategy(IStrategy strategy)
+    {
+        _strategy = strategy;
+    }
 
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
@@ -36,12 +35,16 @@ public class Worker : BackgroundService
 
                     var pendingMessage = context.Events
                         .Where(e => e.PublishedAtUtc == null
-                                    && e.CreatedAtUtc <= DateTime.UtcNow.AddMinutes(-5))
+                                    && e.CreatedAtUtc <= DateTime.UtcNow.AddMinutes(5))
                         .OrderBy(e => e.CreatedAtUtc)
                         .Take(30)
                         .ToList();
 
-                        await UpdateEventEntity(stoppingToken, @pendingMessage, context);
+                    foreach (var message in pendingMessage)
+                    {
+                        _strategy.PublishMessage(message.Message, message.EventName, "");
+                        await UpdateEventEntity(stoppingToken, message, context);
+                    }
                 }
                 catch (Exception ex)
                 {
@@ -49,20 +52,17 @@ public class Worker : BackgroundService
                 }
             }
 
-            await Task.Delay(TimeSpan.FromMinutes(1), stoppingToken);
+            await Task.Delay(TimeSpan.FromMinutes(_publishingMessageIntervalInMinutes), stoppingToken);
         }
 
         async Task UpdateEventEntity(
             CancellationToken cancellationToken,
-            List<Events> pendingMessage,
+            Events pendingMessage,
             KOBContext context)
         {
-            foreach (var message in pendingMessage)
-            {
-                message.PublishedAtUtc = DateTime.UtcNow;
-                context.Events.Update(message);
-                await context.SaveChangesAsync(cancellationToken);
-            }
+            pendingMessage.PublishedAtUtc = DateTime.UtcNow;
+            context.Events.Update(pendingMessage);
+            await context.SaveChangesAsync(cancellationToken);
         }
     }
 }
